@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Root xmlns="http://waher.se/Schema/WAF.xsd" defaultResult="Forbid">
+  <!-- Demonstration rule: curl /__waf_test__ should return HTTP 403. -->
+  <!-- This is a starting example, not a comprehensive attack rule set. -->
+  <PathMatch value="/__waf_test__" mode="ExactConstant">
+    <Forbid/>
+  </PathMatch>
+  <!-- Block requests for common source-control and environment-file paths. -->
+  <PathMatch value="(^|/)(\.git|\.env)(/|\.|$)" mode="ContainsRegexIgnoreCase">
+    <Forbid/>
+  </PathMatch>
+  <!-- Match the resolved proxy resource, including all its subpaths. -->
+  <!-- Unlisted clients must not fall through to the general Allow rule. -->
+  <ResourceMatch value="/DeepFace" mode="ExactConstantIgnoreCase">
+    <FromIp value="{System.Environment.GetEnvironmentVariable('CONSUMER_IP')}">
+      <Allow/>
+    </FromIp>
+    <Forbid/>
+  </ResourceMatch>
+  <!-- All other HTTP endpoints, including login, setup and admin assets. -->
+  <Allow/>
+</Root>

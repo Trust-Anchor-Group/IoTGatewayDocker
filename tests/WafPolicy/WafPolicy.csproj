@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <GatewayPublishDir>$(MSBuildThisFileDirectory)../../../IoTGateway/Waher.IoTGateway.Svc/bin/Release/PublishOutputLinux/</GatewayPublishDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(GatewayPublishDir)Waher.*.dll" />
+    <None Include="../../examples/proxy-waf/WAF.xml" Link="WAF.xml" CopyToOutputDirectory="Always" />
+  </ItemGroup>
+</Project>

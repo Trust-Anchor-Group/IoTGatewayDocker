@@ -1,0 +1,6 @@
+# Scoped to this Dockerfile: exclude unrelated source, credentials, and build outputs.
+**
+!**/
+!IoTGateway/Waher.IoTGateway.Svc/Gateway.config
+!IoTGateway/Waher.IoTGateway.Svc/bin/Release/PublishOutputLinux/**
+!IoTGateway/Utilities/*/bin/Release/PublishOutputLinux/linux-x64/Waher.Utility.*
